@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import {
   MapPin,
   Phone,
@@ -46,6 +46,10 @@ export function LocationContact() {
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const nameRef = useRef<HTMLInputElement | null>(null);
+  const phoneRef = useRef<HTMLInputElement | null>(null);
+  const subjectRef = useRef<HTMLSelectElement | null>(null);
+  const messageRef = useRef<HTMLTextAreaElement | null>(null);
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
@@ -60,7 +64,7 @@ export function LocationContact() {
       next.subject = 'Selecione um assunto.';
     }
     if (message.trim().length < 5) {
-      next.message = 'Escreva uma breve mensagem (mínimo 5 caracteres).';
+      next.message = 'Escreva uma breve mensagem com pelo menos 5 caracteres.';
     }
     return next;
   };
@@ -71,6 +75,10 @@ export function LocationContact() {
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       setSubmitted(false);
+      if (validationErrors.name) nameRef.current?.focus();
+      else if (validationErrors.phone) phoneRef.current?.focus();
+      else if (validationErrors.subject) subjectRef.current?.focus();
+      else if (validationErrors.message) messageRef.current?.focus();
       return;
     }
 
@@ -97,10 +105,10 @@ export function LocationContact() {
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#DDA45C]">
             Localização &amp; Contato
           </p>
-          <h2 className="font-serif text-[1.95rem] sm:text-4xl lg:text-5xl font-medium leading-[1.14] sm:leading-tight">
+          <h2 className="font-serif text-[1.95rem] sm:text-4xl lg:text-5xl font-medium leading-[1.14] sm:leading-tight text-balance">
             Visite nosso consultório em Uruguaiana.
           </h2>
-          <p className="text-[#B5AFA4] text-[15px] sm:text-lg leading-relaxed">
+          <p className="text-[#B5AFA4] text-[15px] sm:text-lg leading-relaxed text-pretty">
             Estamos no Bairro Rio Branco, com fácil acesso e estrutura preparada
             para receber você.
           </p>
@@ -111,7 +119,7 @@ export function LocationContact() {
           <Reveal className="lg:col-span-6 space-y-5 sm:space-y-6">
             <div className="p-5 sm:p-7 rounded-2xl bg-[#1A1A1A] border border-white/10 space-y-5">
               <div className="flex items-start gap-3.5">
-                <MapPin className="w-5 h-5 text-[#C88A3E] shrink-0 mt-1" />
+                <MapPin className="w-5 h-5 text-[#C88A3E] shrink-0 mt-1" aria-hidden="true" />
                 <div>
                   <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#DDA45C]">
                     Endereço
@@ -119,14 +127,14 @@ export function LocationContact() {
                   <p className="text-base text-[#F5F3EE] mt-1">
                     {CLINIC_INFO.addressLine}
                   </p>
-                  <p className="text-sm text-[#B5AFA4]">
+                  <p className="text-sm text-[#B5AFA4] tabular-nums">
                     {CLINIC_INFO.neighborhoodCity} · CEP {CLINIC_INFO.zipCode}
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3.5">
-                <Phone className="w-5 h-5 text-[#C88A3E] shrink-0 mt-1" />
+                <Phone className="w-5 h-5 text-[#C88A3E] shrink-0 mt-1" aria-hidden="true" />
                 <div>
                   <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#DDA45C]">
                     Telefone / WhatsApp
@@ -135,7 +143,7 @@ export function LocationContact() {
                     href={getWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-base text-[#F5F3EE] hover:text-[#DDA45C] transition-colors mt-1 py-0.5 inline-block"
+                    className="text-base text-[#F5F3EE] hover:text-[#DDA45C] transition-colors mt-1 py-0.5 inline-block tabular-nums rounded"
                   >
                     {CLINIC_INFO.phoneDisplay}
                   </a>
@@ -143,7 +151,7 @@ export function LocationContact() {
               </div>
 
               <div className="flex items-start gap-3.5">
-                <Clock className="w-5 h-5 text-[#C88A3E] shrink-0 mt-1" />
+                <Clock className="w-5 h-5 text-[#C88A3E] shrink-0 mt-1" aria-hidden="true" />
                 <div>
                   <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#DDA45C]">
                     Horário de Atendimento
@@ -154,7 +162,9 @@ export function LocationContact() {
                         <span className="font-medium text-[#F5F3EE]">
                           {h.label}:
                         </span>{' '}
-                        <span className="text-[#B5AFA4] sm:text-[#D6D1C7]">{h.value}</span>
+                        <span className="text-[#B5AFA4] sm:text-[#D6D1C7] tabular-nums">
+                          {h.value}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -163,11 +173,11 @@ export function LocationContact() {
 
               <div className="pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#B5AFA4]">
                 <div className="flex items-start gap-2">
-                  <Accessibility className="w-4 h-4 text-[#C88A3E] shrink-0 mt-0.5" />
+                  <Accessibility className="w-4 h-4 text-[#C88A3E] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{CLINIC_INFO.accessibility}</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <CreditCard className="w-4 h-4 text-[#C88A3E] shrink-0 mt-0.5" />
+                  <CreditCard className="w-4 h-4 text-[#C88A3E] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{CLINIC_INFO.payments}</span>
                 </div>
               </div>
@@ -177,9 +187,9 @@ export function LocationContact() {
                   href={CLINIC_INFO.googleMapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-[#C88A3E]/60 hover:bg-[#C88A3E] text-[#DDA45C] hover:text-[#0F0F0F] font-semibold text-sm transition-all duration-300"
+                  className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-[#C88A3E]/60 hover:bg-[#C88A3E] active:scale-[0.96] text-[#DDA45C] hover:text-[#0F0F0F] font-semibold text-sm transition-[background-color,color,transform] duration-150 ease-out"
                 >
-                  <Navigation className="w-4 h-4 shrink-0" />
+                  <Navigation className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>Traçar rota no Google Maps</span>
                 </a>
               </div>
@@ -223,17 +233,27 @@ export function LocationContact() {
                     Nome completo
                   </label>
                   <input
+                    ref={nameRef}
                     id="contact-name"
+                    name="name"
                     type="text"
                     autoComplete="name"
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'contact-name-error' : undefined}
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Seu nome"
-                    className="w-full min-h-12 px-4 py-3 rounded-xl bg-[#111111] border border-white/15 focus:border-[#C88A3E] focus:outline-none text-base sm:text-sm text-[#F5F3EE] placeholder:text-[#6E6A63]"
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                    }}
+                    placeholder="Ex.: Maria Silva"
+                    className="w-full min-h-12 px-4 py-3 rounded-xl bg-[#111111] border border-[#696660] focus:border-[#DDA45C] text-base sm:text-sm text-[#F5F3EE] placeholder:text-[#948F86] transition-colors"
                   />
                   {errors.name && (
-                    <p className="mt-1.5 text-xs text-amber-400 flex items-center gap-1">
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                    <p
+                      id="contact-name-error"
+                      className="mt-1.5 text-xs text-amber-400 flex items-center gap-1"
+                    >
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       {errors.name}
                     </p>
                   )}
@@ -247,18 +267,28 @@ export function LocationContact() {
                     Telefone / WhatsApp
                   </label>
                   <input
+                    ref={phoneRef}
                     id="contact-phone"
+                    name="phone"
                     type="tel"
                     inputMode="numeric"
                     autoComplete="tel"
+                    aria-invalid={Boolean(errors.phone)}
+                    aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
                     value={phone}
-                    onChange={(e) => setPhone(formatPhoneBR(e.target.value))}
+                    onChange={(e) => {
+                      setPhone(formatPhoneBR(e.target.value));
+                      if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
+                    }}
                     placeholder="(55) 99999-9999"
-                    className="w-full min-h-12 px-4 py-3 rounded-xl bg-[#111111] border border-white/15 focus:border-[#C88A3E] focus:outline-none text-base sm:text-sm text-[#F5F3EE] placeholder:text-[#6E6A63]"
+                    className="w-full min-h-12 px-4 py-3 rounded-xl bg-[#111111] border border-[#696660] focus:border-[#DDA45C] text-base sm:text-sm text-[#F5F3EE] placeholder:text-[#948F86] tabular-nums transition-colors"
                   />
                   {errors.phone && (
-                    <p className="mt-1.5 text-xs text-amber-400 flex items-center gap-1">
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                    <p
+                      id="contact-phone-error"
+                      className="mt-1.5 text-xs text-amber-400 flex items-center gap-1"
+                    >
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       {errors.phone}
                     </p>
                   )}
@@ -272,10 +302,17 @@ export function LocationContact() {
                     Assunto
                   </label>
                   <select
+                    ref={subjectRef}
                     id="contact-subject"
+                    name="subject"
+                    aria-invalid={Boolean(errors.subject)}
+                    aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
                     value={subject}
-                    onChange={(e) => setSubject(e.target.value)}
-                    className="w-full min-h-12 px-4 py-3 rounded-xl bg-[#111111] border border-white/15 focus:border-[#C88A3E] focus:outline-none text-base sm:text-sm text-[#F5F3EE]"
+                    onChange={(e) => {
+                      setSubject(e.target.value);
+                      if (errors.subject) setErrors((prev) => ({ ...prev, subject: undefined }));
+                    }}
+                    className="w-full min-h-12 px-4 py-3 rounded-xl bg-[#111111] border border-[#696660] focus:border-[#DDA45C] text-base sm:text-sm text-[#F5F3EE] transition-colors"
                   >
                     {SUBJECT_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -284,8 +321,11 @@ export function LocationContact() {
                     ))}
                   </select>
                   {errors.subject && (
-                    <p className="mt-1.5 text-xs text-amber-400 flex items-center gap-1">
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                    <p
+                      id="contact-subject-error"
+                      className="mt-1.5 text-xs text-amber-400 flex items-center gap-1"
+                    >
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       {errors.subject}
                     </p>
                   )}
@@ -299,37 +339,49 @@ export function LocationContact() {
                     Mensagem
                   </label>
                   <textarea
+                    ref={messageRef}
                     id="contact-message"
+                    name="message"
                     rows={4}
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? 'contact-message-error' : undefined}
                     value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Conte brevemente como podemos ajudar..."
-                    className="w-full px-4 py-3 rounded-xl bg-[#111111] border border-white/15 focus:border-[#C88A3E] focus:outline-none text-base sm:text-sm text-[#F5F3EE] placeholder:text-[#6E6A63] resize-none"
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
+                    }}
+                    placeholder="Ex.: Gostaria de agendar uma avaliação para clareamento…"
+                    className="w-full px-4 py-3 rounded-xl bg-[#111111] border border-[#696660] focus:border-[#DDA45C] text-base sm:text-sm text-[#F5F3EE] placeholder:text-[#948F86] resize-none transition-colors"
                   />
                   {errors.message && (
-                    <p className="mt-1.5 text-xs text-amber-400 flex items-center gap-1">
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                    <p
+                      id="contact-message-error"
+                      className="mt-1.5 text-xs text-amber-400 flex items-center gap-1"
+                    >
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       {errors.message}
                     </p>
                   )}
                 </div>
               </div>
 
-              {submitted && (
-                <div className="p-3.5 rounded-xl bg-emerald-950/50 border border-emerald-500/30 text-emerald-200 text-xs flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
-                  <span>
-                    Solicitação validada! Abrindo o WhatsApp para enviar sua
-                    mensagem.
-                  </span>
-                </div>
-              )}
+              <div role="status" aria-live="polite" className="min-h-0">
+                {submitted && (
+                  <div className="p-3.5 rounded-xl bg-emerald-950/50 border border-emerald-500/30 text-emerald-200 text-xs flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" aria-hidden="true" />
+                    <span>
+                      Solicitação validada. Abrindo o WhatsApp para enviar sua
+                      mensagem.
+                    </span>
+                  </div>
+                )}
+              </div>
 
               <button
                 type="submit"
-                className="w-full min-h-12 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 sm:py-4 rounded-full bg-[#C88A3E] hover:bg-[#DDA45C] text-[#0F0F0F] font-semibold text-sm sm:text-base transition-all duration-300 shadow-lg shadow-[#C88A3E]/20 cursor-pointer"
+                className="w-full min-h-12 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 sm:py-4 rounded-full bg-[#C88A3E] hover:bg-[#DDA45C] active:scale-[0.96] text-[#0F0F0F] font-semibold text-sm sm:text-base transition-[background-color,box-shadow,transform] duration-150 ease-out shadow-lg shadow-[#C88A3E]/20 cursor-pointer"
               >
-                <Send className="w-4 h-4 shrink-0" />
+                <Send className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Encaminhar para o WhatsApp</span>
               </button>
             </form>
