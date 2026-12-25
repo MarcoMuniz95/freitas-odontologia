@@ -92,19 +92,19 @@ export function ClinicGallery() {
                 <img
                   src={item.image}
                   alt={item.title}
-                  className={`w-full h-full object-cover brightness-[1.06] contrast-[1.01] saturate-[0.98] ${
+                  className={`w-full h-full object-cover brightness-[0.86] contrast-[1.16] saturate-[0.92] ${
                     IMAGE_FRAMING[item.id] ??
                     'object-center scale-[1.06] motion-safe:group-hover:scale-[1.11]'
-                  } transition-transform duration-500 ease-out outline-1 -outline-offset-1 outline-black/10`}
+                  } transition-transform duration-500 ease-out outline-1 -outline-offset-1 outline-black/15`}
                   loading="lazy"
                 />
-                {/* Clean natural window daylight overlay */}
+                {/* Moody architectural low-key lighting overlay */}
                 <div
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,0.16)_0%,rgba(244,248,252,0.06)_42%,rgba(15,15,15,0.08)_100%)] transition-opacity duration-300 group-hover:opacity-80"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,rgba(255,255,255,0.06)_0%,rgba(15,15,15,0.18)_48%,rgba(10,10,10,0.48)_100%)] transition-opacity duration-300 group-hover:opacity-80"
                   aria-hidden="true"
                 />
                 <div
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_15%,rgba(255,255,255,0.22),transparent_60%)]"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(10,10,10,0.62)_100%)]"
                   aria-hidden="true"
                 />
 
