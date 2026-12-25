@@ -56,18 +56,23 @@ export function ClinicGallery() {
   return (
     <section
       id="estrutura"
-      className="surface-light py-14 sm:py-20 lg:py-28 bg-[#F5F3EE] text-[#141414]"
+      className="relative py-14 sm:py-20 lg:py-28 bg-[#182018] text-[#F5F3EE] border-y border-[#B5924C]/30 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Subtle brushed brass ambient glow */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(181,146,76,0.14),transparent_58%)]"
+        aria-hidden="true"
+      />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl mb-8 sm:mb-12 space-y-3.5 sm:space-y-4">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#87561A]">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#D4B06A]">
             <Building className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Estrutura do Consultório</span>
           </div>
-          <h2 className="font-serif text-[1.95rem] sm:text-4xl lg:text-5xl font-medium leading-[1.14] sm:leading-tight text-balance">
+          <h2 className="font-serif text-[1.95rem] sm:text-4xl lg:text-5xl font-medium leading-[1.14] sm:leading-tight text-balance text-[#F5F3EE]">
             Um ambiente planejado para sua tranquilidade.
           </h2>
-          <p className="text-[#4E4B45] text-[15px] sm:text-lg leading-relaxed text-pretty">
+          <p className="text-[#C9CFC6] text-[15px] sm:text-lg leading-relaxed text-pretty">
             Conheça nossos espaços reais em Uruguaiana: fachada moderna,
             recepção acolhedora, sala de planejamento e ambiente clínico.
           </p>
@@ -87,29 +92,25 @@ export function ClinicGallery() {
                   setSelected(item);
                 }}
                 aria-label={`Ampliar foto: ${item.title}`}
-                className="group relative w-full h-full rounded-2xl overflow-hidden bg-[#171717] shadow-lg shadow-black/10 cursor-pointer active:scale-[0.99] transition-transform duration-150 ease-out"
+                className="group relative w-full h-full rounded-2xl overflow-hidden bg-[#1F291E] border border-[#B5924C]/40 hover:border-[#D4B06A]/80 shadow-2xl shadow-black/45 cursor-pointer active:scale-[0.99] transition-[transform,border-color] duration-200 ease-out"
               >
                 <img
                   src={item.image}
                   alt={item.title}
-                  className={`w-full h-full object-cover brightness-[0.86] contrast-[1.16] saturate-[0.92] ${
+                  className={`w-full h-full object-cover brightness-[0.94] contrast-[1.08] saturate-[0.96] ${
                     IMAGE_FRAMING[item.id] ??
                     'object-center scale-[1.06] motion-safe:group-hover:scale-[1.11]'
-                  } transition-transform duration-500 ease-out outline-1 -outline-offset-1 outline-black/15`}
+                  } transition-transform duration-500 ease-out outline-1 -outline-offset-1 outline-white/10`}
                   loading="lazy"
                 />
-                {/* Moody architectural low-key lighting overlay */}
+                {/* Deep olive green & brushed brass glaze */}
                 <div
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,rgba(255,255,255,0.06)_0%,rgba(15,15,15,0.18)_48%,rgba(10,10,10,0.48)_100%)] transition-opacity duration-300 group-hover:opacity-80"
-                  aria-hidden="true"
-                />
-                <div
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(10,10,10,0.62)_100%)]"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(212,176,106,0.14)_0%,rgba(24,32,24,0.16)_52%,rgba(12,16,12,0.44)_100%)] transition-opacity duration-300 group-hover:opacity-75"
                   aria-hidden="true"
                 />
 
                 <div
-                  className="absolute top-3 right-3 sm:top-3.5 sm:right-3.5 p-2 rounded-full bg-[#0F0F0F]/75 text-[#F5F3EE] opacity-90 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100 transition-opacity border border-white/15"
+                  className="absolute top-3 right-3 sm:top-3.5 sm:right-3.5 p-2 rounded-full bg-[#182018]/85 text-[#F5F3EE] opacity-90 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100 transition-opacity border border-[#B5924C]/45"
                   aria-hidden="true"
                 >
                   <Expand className="w-4 h-4" />
