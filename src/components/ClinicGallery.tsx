@@ -3,6 +3,27 @@ import { Expand, X, Building } from 'lucide-react';
 import { GALLERY_ITEMS, type GalleryItem } from '../data/clinicData';
 import { Reveal } from './Reveal';
 
+const BENTO_SPANS = [
+  'col-span-2 row-span-2 lg:col-span-3 lg:row-span-2',
+  'col-span-1 row-span-1 lg:col-span-3 lg:row-span-1',
+  'col-span-1 row-span-1 lg:col-span-3 lg:row-span-1',
+  'col-span-2 row-span-1 lg:col-span-2 lg:row-span-1',
+  'col-span-1 row-span-1 lg:col-span-2 lg:row-span-1',
+  'col-span-1 row-span-1 lg:col-span-2 lg:row-span-1',
+];
+
+const IMAGE_FRAMING: Record<string, string> = {
+  fachada: 'object-[28%_42%] scale-[1.22] motion-safe:group-hover:scale-[1.28]',
+  'consultorio-escritorio':
+    'object-[center_30%] scale-[1.24] motion-safe:group-hover:scale-[1.30]',
+  lounge: 'object-[center_34%] scale-[1.25] motion-safe:group-hover:scale-[1.31]',
+  atendimento:
+    'object-[38%_24%] scale-[1.22] motion-safe:group-hover:scale-[1.28]',
+  detalhes: 'object-[55%_55%] scale-[1.28] motion-safe:group-hover:scale-[1.34]',
+  'iluminacao-noturna':
+    'object-[32%_36%] scale-[1.24] motion-safe:group-hover:scale-[1.30]',
+};
+
 export function ClinicGallery() {
   const [selected, setSelected] = useState<GalleryItem | null>(null);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
@@ -52,9 +73,13 @@ export function ClinicGallery() {
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-6 auto-rows-[190px] sm:auto-rows-[230px] lg:auto-rows-[255px] gap-3 sm:gap-4">
           {GALLERY_ITEMS.map((item, idx) => (
-            <Reveal key={item.id} delayMs={idx * 60}>
+            <Reveal
+              key={item.id}
+              delayMs={idx * 60}
+              className={`h-full ${BENTO_SPANS[idx] ?? 'col-span-1 row-span-1'}`}
+            >
               <button
                 type="button"
                 onClick={(e) => {
@@ -62,30 +87,32 @@ export function ClinicGallery() {
                   setSelected(item);
                 }}
                 aria-label={`Ampliar foto: ${item.title}`}
-                className="group relative w-full text-left rounded-2xl overflow-hidden bg-[#171717] aspect-[4/3] shadow-lg shadow-black/10 cursor-pointer"
+                className="group relative w-full h-full rounded-2xl overflow-hidden bg-[#171717] shadow-lg shadow-black/10 cursor-pointer active:scale-[0.99] transition-transform duration-150 ease-out"
               >
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="w-full h-full object-cover motion-safe:group-hover:scale-105 transition-transform duration-500 ease-out outline-1 -outline-offset-1 outline-black/10"
+                  className={`w-full h-full object-cover brightness-[0.86] contrast-[1.16] saturate-[0.92] ${
+                    IMAGE_FRAMING[item.id] ??
+                    'object-center scale-[1.06] motion-safe:group-hover:scale-[1.11]'
+                  } transition-transform duration-500 ease-out outline-1 -outline-offset-1 outline-black/15`}
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F0F]/90 via-[#0F0F0F]/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
+                {/* Moody architectural low-key lighting overlay */}
+                <div
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,rgba(255,255,255,0.06)_0%,rgba(15,15,15,0.18)_48%,rgba(10,10,10,0.48)_100%)] transition-opacity duration-300 group-hover:opacity-80"
+                  aria-hidden="true"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(10,10,10,0.62)_100%)]"
+                  aria-hidden="true"
+                />
 
                 <div
                   className="absolute top-3 right-3 sm:top-3.5 sm:right-3.5 p-2 rounded-full bg-[#0F0F0F]/75 text-[#F5F3EE] opacity-90 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100 transition-opacity border border-white/15"
                   aria-hidden="true"
                 >
                   <Expand className="w-4 h-4" />
-                </div>
-
-                <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-4 sm:left-4 sm:right-4 text-[#F5F3EE]">
-                  <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#DDA45C] font-semibold">
-                    {item.category}
-                  </span>
-                  <h3 className="font-serif text-lg sm:text-xl font-medium mt-0.5 leading-snug">
-                    {item.title}
-                  </h3>
                 </div>
               </button>
             </Reveal>
