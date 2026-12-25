@@ -92,19 +92,19 @@ export function ClinicGallery() {
                 <img
                   src={item.image}
                   alt={item.title}
-                  className={`w-full h-full object-cover brightness-[1.03] contrast-[1.04] saturate-[1.06] ${
+                  className={`w-full h-full object-cover brightness-[1.06] contrast-[1.01] saturate-[0.98] ${
                     IMAGE_FRAMING[item.id] ??
                     'object-center scale-[1.06] motion-safe:group-hover:scale-[1.11]'
                   } transition-transform duration-500 ease-out outline-1 -outline-offset-1 outline-black/10`}
                   loading="lazy"
                 />
-                {/* Soft warm directional studio light overlay */}
+                {/* Clean natural window daylight overlay */}
                 <div
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(221,164,92,0.18)_0%,rgba(200,138,62,0.06)_38%,rgba(15,15,15,0.22)_100%)] mix-blend-soft-light transition-opacity duration-300 group-hover:opacity-80"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,0.16)_0%,rgba(244,248,252,0.06)_42%,rgba(15,15,15,0.08)_100%)] transition-opacity duration-300 group-hover:opacity-80"
                   aria-hidden="true"
                 />
                 <div
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(255,232,198,0.20),transparent_55%)]"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_15%,rgba(255,255,255,0.22),transparent_60%)]"
                   aria-hidden="true"
                 />
 
