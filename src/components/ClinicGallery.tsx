@@ -13,15 +13,15 @@ const BENTO_SPANS = [
 ];
 
 const IMAGE_FRAMING: Record<string, string> = {
-  fachada: 'object-[32%_center] scale-[1.06] motion-safe:group-hover:scale-[1.11]',
+  fachada: 'object-[28%_42%] scale-[1.22] motion-safe:group-hover:scale-[1.28]',
   'consultorio-escritorio':
-    'object-[center_24%] scale-[1.12] motion-safe:group-hover:scale-[1.17]',
-  lounge: 'object-[center_22%] scale-[1.12] motion-safe:group-hover:scale-[1.17]',
+    'object-[center_30%] scale-[1.24] motion-safe:group-hover:scale-[1.30]',
+  lounge: 'object-[center_34%] scale-[1.25] motion-safe:group-hover:scale-[1.31]',
   atendimento:
-    'object-[center_18%] scale-[1.10] motion-safe:group-hover:scale-[1.15]',
-  detalhes: 'object-center scale-[1.08] motion-safe:group-hover:scale-[1.13]',
+    'object-[38%_24%] scale-[1.22] motion-safe:group-hover:scale-[1.28]',
+  detalhes: 'object-[55%_55%] scale-[1.28] motion-safe:group-hover:scale-[1.34]',
   'iluminacao-noturna':
-    'object-[35%_42%] scale-[1.08] motion-safe:group-hover:scale-[1.13]',
+    'object-[32%_36%] scale-[1.24] motion-safe:group-hover:scale-[1.30]',
 };
 
 export function ClinicGallery() {
