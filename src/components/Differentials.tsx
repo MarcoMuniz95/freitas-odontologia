@@ -24,10 +24,10 @@ export function Differentials() {
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#DDA45C]">
             Por que escolher a Freitas Odontologia
           </p>
-          <h2 className="font-serif text-[1.95rem] sm:text-4xl lg:text-5xl font-medium leading-[1.14] sm:leading-tight">
+          <h2 className="font-serif text-[1.95rem] sm:text-4xl lg:text-5xl font-medium leading-[1.14] sm:leading-tight text-balance">
             Mais que uma consulta, uma experiência.
           </h2>
-          <p className="text-[#B5AFA4] text-[15px] sm:text-lg leading-relaxed">
+          <p className="text-[#B5AFA4] text-[15px] sm:text-lg leading-relaxed text-pretty">
             Atendimento pensado nos mínimos detalhes para que você se sinta
             seguro, bem informado e acolhido em cada visita.
           </p>
@@ -40,7 +40,7 @@ export function Differentials() {
               <Reveal key={item.title} delayMs={idx * 60}>
                 <div className="h-full p-5 sm:p-7 rounded-2xl bg-[#1A1A1A] border border-white/8 hover:border-[#C88A3E]/45 transition-colors">
                   <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#C88A3E]/12 border border-[#C88A3E]/30 flex items-center justify-center text-[#DDA45C] mb-4 sm:mb-5">
-                    <Icon className="w-5 h-5" />
+                    <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <h3 className="text-base sm:text-lg font-semibold text-[#F5F3EE]">
                     {item.title}
@@ -59,7 +59,7 @@ export function Differentials() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-8">
             <div>
               <div className="inline-flex flex-wrap items-center gap-2 text-[#DDA45C] text-xs sm:text-sm font-semibold">
-                <div className="flex items-center gap-0.5 shrink-0">
+                <div className="flex items-center gap-0.5 shrink-0" aria-hidden="true">
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
@@ -67,7 +67,7 @@ export function Differentials() {
                     />
                   ))}
                 </div>
-                <span>
+                <span className="tabular-nums">
                   {CLINIC_INFO.googleRating} de 5,0 ({CLINIC_INFO.googleReviewsCount} avaliações no Google)
                 </span>
               </div>
@@ -93,7 +93,7 @@ export function Differentials() {
                 className="p-5 rounded-xl bg-[#181818] border border-white/8 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
-                  <Quote className="w-5 h-5 text-[#C88A3E]/60" />
+                  <Quote className="w-5 h-5 text-[#C88A3E]/60" aria-hidden="true" />
                   <p className="text-sm text-[#D6D1C7] leading-relaxed">
                     “{review.text}”
                   </p>

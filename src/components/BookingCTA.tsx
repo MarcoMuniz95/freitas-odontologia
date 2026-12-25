@@ -17,10 +17,10 @@ export function BookingCTA() {
           <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#DDA45C]">
             Agendamento Direto
           </p>
-          <h2 className="font-serif text-[1.85rem] sm:text-4xl lg:text-5xl font-medium text-[#F5F3EE] leading-[1.16] sm:leading-tight">
+          <h2 className="font-serif text-[1.85rem] sm:text-4xl lg:text-5xl font-medium text-[#F5F3EE] leading-[1.16] sm:leading-tight text-balance">
             Cuide do seu sorriso com quem valoriza cada detalhe.
           </h2>
-          <p className="text-[15px] sm:text-lg text-[#C9C3B8] max-w-xl mx-auto leading-relaxed">
+          <p className="text-[15px] sm:text-lg text-[#C9C3B8] max-w-xl mx-auto leading-relaxed text-pretty">
             Entre em contato e agende sua avaliação. Será um prazer receber você.
           </p>
 
@@ -29,9 +29,9 @@ export function BookingCTA() {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#C88A3E] hover:bg-[#DDA45C] text-[#0F0F0F] font-semibold text-sm sm:text-base transition-all duration-300 shadow-xl shadow-[#C88A3E]/25 hover:-translate-y-0.5"
+              className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#C88A3E] hover:bg-[#DDA45C] active:scale-[0.96] text-[#0F0F0F] font-semibold text-sm sm:text-base transition-[background-color,box-shadow,transform] duration-150 ease-out shadow-xl shadow-[#C88A3E]/25 motion-safe:hover:-translate-y-0.5"
             >
-              <MessageCircle className="w-5 h-5 shrink-0" />
+              <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
               <span>Agendar pelo WhatsApp</span>
             </a>
           </div>

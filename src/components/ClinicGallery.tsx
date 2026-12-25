@@ -1,58 +1,118 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Expand, X, Building } from 'lucide-react';
 import { GALLERY_ITEMS, type GalleryItem } from '../data/clinicData';
 import { Reveal } from './Reveal';
 
+const BENTO_SPANS = [
+  'col-span-2 row-span-2 lg:col-span-3 lg:row-span-2',
+  'col-span-1 row-span-1 lg:col-span-3 lg:row-span-1',
+  'col-span-1 row-span-1 lg:col-span-3 lg:row-span-1',
+  'col-span-2 row-span-1 lg:col-span-2 lg:row-span-1',
+  'col-span-1 row-span-1 lg:col-span-2 lg:row-span-1',
+  'col-span-1 row-span-1 lg:col-span-2 lg:row-span-1',
+];
+
+const IMAGE_FRAMING: Record<string, string> = {
+  fachada: 'object-[28%_42%] scale-[1.22] motion-safe:group-hover:scale-[1.28]',
+  'consultorio-escritorio':
+    'object-[center_30%] scale-[1.24] motion-safe:group-hover:scale-[1.30]',
+  lounge: 'object-[center_34%] scale-[1.25] motion-safe:group-hover:scale-[1.31]',
+  atendimento:
+    'object-[38%_24%] scale-[1.22] motion-safe:group-hover:scale-[1.28]',
+  detalhes: 'object-[55%_55%] scale-[1.28] motion-safe:group-hover:scale-[1.34]',
+  'iluminacao-noturna':
+    'object-[32%_36%] scale-[1.24] motion-safe:group-hover:scale-[1.30]',
+};
+
 export function ClinicGallery() {
   const [selected, setSelected] = useState<GalleryItem | null>(null);
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (selected) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+      document.body.style.overflow = 'hidden';
+    } else if (dialog.open) {
+      dialog.close();
+      document.body.style.overflow = '';
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [selected]);
+
+  const handleClose = () => {
+    setSelected(null);
+    triggerRef.current?.focus();
+  };
 
   return (
     <section
       id="estrutura"
-      className="py-14 sm:py-20 lg:py-28 bg-[#F5F3EE] text-[#141414]"
+      className="surface-light py-14 sm:py-20 lg:py-28 bg-[#F5F3EE] text-[#141414]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl mb-8 sm:mb-12 space-y-3.5 sm:space-y-4">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#A66E2B]">
-            <Building className="w-4 h-4" />
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#87561A]">
+            <Building className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Estrutura do Consultório</span>
           </div>
-          <h2 className="font-serif text-[1.95rem] sm:text-4xl lg:text-5xl font-medium leading-[1.14] sm:leading-tight">
+          <h2 className="font-serif text-[1.95rem] sm:text-4xl lg:text-5xl font-medium leading-[1.14] sm:leading-tight text-balance">
             Um ambiente planejado para sua tranquilidade.
           </h2>
-          <p className="text-[#4E4B45] text-[15px] sm:text-lg leading-relaxed">
+          <p className="text-[#4E4B45] text-[15px] sm:text-lg leading-relaxed text-pretty">
             Conheça nossos espaços reais em Uruguaiana: fachada moderna,
             recepção acolhedora, sala de planejamento e ambiente clínico.
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-6 auto-rows-[190px] sm:auto-rows-[230px] lg:auto-rows-[255px] gap-3 sm:gap-4">
           {GALLERY_ITEMS.map((item, idx) => (
-            <Reveal key={item.id} delayMs={idx * 60}>
+            <Reveal
+              key={item.id}
+              delayMs={idx * 60}
+              className={`h-full ${BENTO_SPANS[idx] ?? 'col-span-1 row-span-1'}`}
+            >
               <button
                 type="button"
-                onClick={() => setSelected(item)}
-                className="group relative w-full text-left rounded-2xl overflow-hidden bg-[#171717] aspect-[4/3] shadow-lg shadow-black/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A3E]"
+                onClick={(e) => {
+                  triggerRef.current = e.currentTarget;
+                  setSelected(item);
+                }}
+                aria-label={`Ampliar foto: ${item.title}`}
+                className="group relative w-full h-full rounded-2xl overflow-hidden bg-[#171717] shadow-lg shadow-black/10 cursor-pointer active:scale-[0.99] transition-transform duration-150 ease-out"
               >
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className={`w-full h-full object-cover brightness-[0.86] contrast-[1.16] saturate-[0.92] ${
+                    IMAGE_FRAMING[item.id] ??
+                    'object-center scale-[1.06] motion-safe:group-hover:scale-[1.11]'
+                  } transition-transform duration-500 ease-out outline-1 -outline-offset-1 outline-black/15`}
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F0F]/90 via-[#0F0F0F]/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
+                {/* Moody architectural low-key lighting overlay */}
+                <div
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,rgba(255,255,255,0.06)_0%,rgba(15,15,15,0.18)_48%,rgba(10,10,10,0.48)_100%)] transition-opacity duration-300 group-hover:opacity-80"
+                  aria-hidden="true"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(10,10,10,0.62)_100%)]"
+                  aria-hidden="true"
+                />
 
-                <div className="absolute top-3 right-3 sm:top-3.5 sm:right-3.5 p-2 rounded-full bg-[#0F0F0F]/75 text-[#F5F3EE] opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity border border-white/15">
+                <div
+                  className="absolute top-3 right-3 sm:top-3.5 sm:right-3.5 p-2 rounded-full bg-[#0F0F0F]/75 text-[#F5F3EE] opacity-90 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100 transition-opacity border border-white/15"
+                  aria-hidden="true"
+                >
                   <Expand className="w-4 h-4" />
-                </div>
-
-                <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-4 sm:left-4 sm:right-4 text-[#F5F3EE]">
-                  <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#DDA45C] font-semibold">
-                    {item.category}
-                  </span>
-                  <h3 className="font-serif text-lg sm:text-xl font-medium mt-0.5 leading-snug">
-                    {item.title}
-                  </h3>
                 </div>
               </button>
             </Reveal>
@@ -60,50 +120,54 @@ export function ClinicGallery() {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
-      {selected && (
-        <div
-          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
-          onClick={() => setSelected(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={selected.title}
-        >
-          <div
-            className="relative max-w-4xl w-full max-h-[90dvh] flex flex-col bg-[#141414] rounded-2xl overflow-hidden border border-white/15 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
+      {/* Native Lightbox Dialog */}
+      <dialog
+        ref={dialogRef}
+        onCancel={(e) => {
+          e.preventDefault();
+          handleClose();
+        }}
+        onClick={(e) => {
+          if (e.target === dialogRef.current) {
+            handleClose();
+          }
+        }}
+        aria-label={selected?.title ?? 'Ampliação de imagem'}
+        className="m-auto w-[min(56rem,calc(100%-1.5rem))] max-h-[90dvh] p-0 bg-transparent border-0 backdrop:bg-black/90 backdrop:backdrop-blur-sm overflow-visible"
+      >
+        {selected && (
+          <div className="relative w-full max-h-[90dvh] flex flex-col bg-[#141414] rounded-2xl overflow-hidden border border-white/15 shadow-2xl text-[#F5F3EE]">
             <button
               type="button"
-              onClick={() => setSelected(null)}
-              className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 min-w-10 min-h-10 inline-flex items-center justify-center rounded-full bg-[#0F0F0F]/85 text-[#F5F3EE] hover:text-[#DDA45C] border border-white/15 transition-colors"
+              onClick={handleClose}
+              className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 min-w-10 min-h-10 inline-flex items-center justify-center rounded-full bg-[#0F0F0F]/85 text-[#F5F3EE] hover:text-[#DDA45C] active:scale-[0.96] border border-white/15 transition-[color,transform] duration-150 ease-out cursor-pointer"
               aria-label="Fechar ampliação"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5" aria-hidden="true" />
             </button>
 
-            <div className="max-h-[60dvh] sm:max-h-[72vh] overflow-hidden bg-black flex items-center justify-center">
+            <div className="max-h-[60dvh] sm:max-h-[72dvh] overflow-hidden bg-black flex items-center justify-center">
               <img
                 src={selected.image}
                 alt={selected.title}
-                className="w-full h-full max-h-[60dvh] sm:max-h-[72vh] object-contain"
+                className="w-full h-full max-h-[60dvh] sm:max-h-[72dvh] object-contain"
               />
             </div>
 
-            <div className="p-4 sm:p-6 border-t border-white/10 overflow-y-auto">
+            <div className="p-4 sm:p-6 border-t border-white/10 overflow-y-auto overscroll-contain">
               <span className="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#DDA45C] font-semibold">
                 {selected.category}
               </span>
               <h3 className="font-serif text-xl sm:text-2xl text-[#F5F3EE] mt-1">
                 {selected.title}
               </h3>
-              <p className="text-xs sm:text-sm text-[#B5AFA4] mt-1.5 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#B5AFA4] mt-1.5 leading-relaxed text-pretty">
                 {selected.caption}
               </p>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </section>
   );
 }

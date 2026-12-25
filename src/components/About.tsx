@@ -6,7 +6,7 @@ export function About() {
   return (
     <section
       id="sobre"
-      className="py-14 sm:py-20 lg:py-28 bg-[#F5F3EE] text-[#141414] relative overflow-hidden"
+      className="surface-light py-14 sm:py-20 lg:py-28 bg-[#F5F3EE] text-[#141414] relative overflow-hidden"
     >
       {/* Subtle top border */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -20,9 +20,9 @@ export function About() {
               />
               <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-black/15 bg-[#171717] aspect-[4/4.6] sm:aspect-[4/5]">
                 <img
-                  src="/images/dr-andrei-office.jpg"
+                  src="/images/dr-andrei-about.jpg"
                   alt="Dr. Andrei L. Freitas no consultório da Freitas Odontologia"
-                  className="w-full h-full object-cover object-[center_25%]"
+                  className="w-full h-full object-cover object-[center_18%] outline-1 -outline-offset-1 outline-black/10"
                   loading="lazy"
                 />
                 <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3 bg-[#141414]/90 backdrop-blur-md text-[#F5F3EE] rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 border border-white/10 flex items-center justify-between gap-3">
@@ -41,16 +41,16 @@ export function About() {
 
           {/* Content */}
           <Reveal delayMs={120} className="lg:col-span-7 space-y-5 sm:space-y-6">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#A66E2B]">
-              <Award className="w-4 h-4" />
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#87561A]">
+              <Award className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Sobre o Profissional</span>
             </div>
 
-            <h2 className="font-serif text-[1.95rem] sm:text-4xl lg:text-5xl font-medium leading-[1.14] sm:leading-[1.12] text-[#141414]">
+            <h2 className="font-serif text-[1.95rem] sm:text-4xl lg:text-5xl font-medium leading-[1.14] sm:leading-[1.12] text-[#141414] text-balance">
               Conheça o profissional por trás do seu sorriso.
             </h2>
 
-            <div className="space-y-3.5 sm:space-y-4 text-[#3A3834] text-[15px] sm:text-lg leading-relaxed">
+            <div className="space-y-3.5 sm:space-y-4 text-[#3A3834] text-[15px] sm:text-lg leading-relaxed text-pretty">
               <p>
                 À frente da <strong>Freitas Odontologia</strong>, o{' '}
                 <strong>{CLINIC_INFO.dentistName}</strong> ({CLINIC_INFO.cro})
@@ -72,7 +72,7 @@ export function About() {
                   key={cred.title}
                   className="p-3.5 sm:p-4 rounded-xl bg-white border border-[#E2DDD3] shadow-sm flex items-start gap-3"
                 >
-                  <CheckCircle2 className="w-5 h-5 text-[#C88A3E] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-[#87561A] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <h3 className="text-sm font-semibold text-[#141414]">
                       {cred.title}
@@ -92,9 +92,9 @@ export function About() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#141414] hover:bg-[#C88A3E] text-[#F5F3EE] hover:text-[#0F0F0F] font-semibold text-sm transition-all duration-300 shadow-lg shadow-black/10"
+                className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#141414] hover:bg-[#C88A3E] active:scale-[0.96] text-[#F5F3EE] hover:text-[#0F0F0F] font-semibold text-sm transition-[background-color,color,transform] duration-150 ease-out shadow-lg shadow-black/10"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Conversar com o consultório</span>
               </a>
             </div>
