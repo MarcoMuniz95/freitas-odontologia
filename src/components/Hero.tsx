@@ -26,13 +26,13 @@ export function Hero() {
               <span>{CLINIC_INFO.dentistName} · {CLINIC_INFO.cro}</span>
             </div>
 
-            <h1 className="animate-fade-up-delay-1 font-serif text-[2.15rem] sm:text-5xl lg:text-[3.75rem] font-medium leading-[1.12] sm:leading-[1.08] tracking-tight text-[#F5F3EE]">
+            <h1 className="animate-fade-up-delay-1 font-serif text-[2.15rem] sm:text-5xl lg:text-[3.75rem] font-medium leading-[1.12] sm:leading-[1.08] tracking-tight text-[#F5F3EE] text-balance">
               Seu sorriso merece{' '}
               <span className="text-[#DDA45C] italic font-normal">cuidado</span> e{' '}
               atenção especializada.
             </h1>
 
-            <p className="animate-fade-up-delay-2 text-[15px] sm:text-lg text-[#C9C3B8] max-w-xl leading-relaxed">
+            <p className="animate-fade-up-delay-2 text-[15px] sm:text-lg text-[#C9C3B8] max-w-xl leading-relaxed text-pretty">
               Odontologia com compromisso, cuidado e dedicação à saúde e à estética
               do seu sorriso. Atendimento humanizado e estrutura moderna em
               Uruguaiana.
@@ -44,15 +44,15 @@ export function Hero() {
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-12 inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 sm:py-4 rounded-full bg-[#C88A3E] hover:bg-[#DDA45C] text-[#0F0F0F] font-semibold text-sm sm:text-base transition-all duration-300 shadow-xl shadow-[#C88A3E]/20 hover:shadow-[#C88A3E]/35 hover:-translate-y-0.5"
+                className="min-h-12 inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 sm:py-4 rounded-full bg-[#C88A3E] hover:bg-[#DDA45C] active:scale-[0.96] text-[#0F0F0F] font-semibold text-sm sm:text-base transition-[background-color,box-shadow,transform] duration-150 ease-out shadow-xl shadow-[#C88A3E]/20 hover:shadow-[#C88A3E]/35 motion-safe:hover:-translate-y-0.5"
               >
                 <span>Agendar minha consulta</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </a>
 
               <a
                 href="#sobre"
-                className="min-h-12 inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 sm:py-4 rounded-full border border-white/20 hover:border-[#C88A3E]/70 bg-white/[0.03] hover:bg-white/[0.06] text-[#F5F3EE] font-medium text-sm sm:text-base transition-all duration-300"
+                className="min-h-12 inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 sm:py-4 rounded-full border border-white/20 hover:border-[#C88A3E]/70 bg-white/[0.03] hover:bg-white/[0.06] active:scale-[0.96] text-[#F5F3EE] font-medium text-sm sm:text-base transition-[background-color,border-color,transform] duration-150 ease-out"
               >
                 <span>Conheça o profissional</span>
               </a>
@@ -62,13 +62,13 @@ export function Hero() {
             <div className="animate-fade-up-delay-3 pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 max-w-xl">
               <div className="flex items-center gap-3 sm:gap-2.5">
                 <div className="p-2 rounded-lg bg-[#1A1A1A] border border-white/10 text-[#C88A3E] shrink-0">
-                  <Star className="w-4 h-4 fill-[#C88A3E]" />
+                  <Star className="w-4 h-4 fill-[#C88A3E]" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-[#F5F3EE]">
+                  <p className="text-sm font-semibold text-[#F5F3EE] tabular-nums">
                     {CLINIC_INFO.googleRating} no Google
                   </p>
-                  <p className="text-xs text-[#9E988E]">
+                  <p className="text-xs text-[#9E988E] tabular-nums">
                     {CLINIC_INFO.googleReviewsCount} avaliações 5 estrelas
                   </p>
                 </div>
@@ -76,7 +76,7 @@ export function Hero() {
 
               <div className="flex items-center gap-3 sm:gap-2.5">
                 <div className="p-2 rounded-lg bg-[#1A1A1A] border border-white/10 text-[#C88A3E] shrink-0">
-                  <ShieldCheck className="w-4 h-4" />
+                  <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-[#F5F3EE]">Endodontia</p>
@@ -86,10 +86,10 @@ export function Hero() {
 
               <div className="flex items-center gap-3 sm:gap-2.5">
                 <div className="p-2 rounded-lg bg-[#1A1A1A] border border-white/10 text-[#C88A3E] shrink-0">
-                  <MapPin className="w-4 h-4" />
+                  <MapPin className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-[#F5F3EE]">Uruguaiana - RS</p>
+                  <p className="text-sm font-semibold text-[#F5F3EE]">Uruguaiana — RS</p>
                   <p className="text-xs text-[#9E988E]">Bairro Rio Branco</p>
                 </div>
               </div>
@@ -106,9 +106,9 @@ export function Hero() {
               />
               <div className="relative rounded-2xl overflow-hidden bg-[#171717] border border-white/10 shadow-2xl shadow-black/70 aspect-[4/4.6] sm:aspect-[4/5]">
                 <img
-                  src="/images/dr-andrei-olive.jpg"
+                  src="/images/dr-andrei-hero.jpg"
                   alt="Dr. Andrei L. Freitas — Cirurgião-Dentista da Freitas Odontologia em Uruguaiana"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-[center_20%] outline-1 -outline-offset-1 outline-white/10"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F0F0F] via-[#0F0F0F]/75 to-transparent p-5 sm:p-6 pt-14 sm:pt-16">
                   <p className="font-serif text-xl sm:text-2xl font-medium text-[#F5F3EE]">
