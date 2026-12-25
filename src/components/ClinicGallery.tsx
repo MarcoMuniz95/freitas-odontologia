@@ -4,12 +4,12 @@ import { GALLERY_ITEMS, type GalleryItem } from '../data/clinicData';
 import { Reveal } from './Reveal';
 
 const BENTO_SPANS = [
-  'col-span-2 row-span-2',
-  'col-span-1 row-span-1',
-  'col-span-1 row-span-1',
-  'col-span-2 row-span-1',
-  'col-span-1 lg:col-span-2 row-span-1',
-  'col-span-1 lg:col-span-2 row-span-1',
+  'col-span-2 row-span-1 sm:row-span-2 lg:col-span-8 lg:row-span-2',
+  'col-span-1 row-span-1 lg:col-span-4 lg:row-span-1',
+  'col-span-1 row-span-1 lg:col-span-4 lg:row-span-1',
+  'col-span-1 row-span-1 lg:col-span-4 lg:row-span-1',
+  'col-span-1 row-span-1 lg:col-span-4 lg:row-span-1',
+  'col-span-2 row-span-1 lg:col-span-4 lg:row-span-1',
 ];
 
 const IMAGE_POSITION: Record<string, string> = {
@@ -67,7 +67,7 @@ export function ClinicGallery() {
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 auto-rows-[165px] sm:auto-rows-[210px] lg:auto-rows-[220px] gap-3.5 sm:gap-4 lg:gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-12 auto-rows-[175px] sm:auto-rows-[210px] lg:auto-rows-[235px] gap-3 sm:gap-4">
           {GALLERY_ITEMS.map((item, idx) => (
             <Reveal
               key={item.id}
