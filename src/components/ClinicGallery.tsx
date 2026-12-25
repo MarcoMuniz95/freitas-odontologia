@@ -4,18 +4,24 @@ import { GALLERY_ITEMS, type GalleryItem } from '../data/clinicData';
 import { Reveal } from './Reveal';
 
 const BENTO_SPANS = [
-  'col-span-2 row-span-1 sm:row-span-2 lg:col-span-8 lg:row-span-2',
-  'col-span-1 row-span-1 lg:col-span-4 lg:row-span-1',
-  'col-span-1 row-span-1 lg:col-span-4 lg:row-span-1',
-  'col-span-1 row-span-1 lg:col-span-4 lg:row-span-1',
-  'col-span-1 row-span-1 lg:col-span-4 lg:row-span-1',
-  'col-span-2 row-span-1 lg:col-span-4 lg:row-span-1',
+  'col-span-2 row-span-2 lg:col-span-3 lg:row-span-2',
+  'col-span-1 row-span-1 lg:col-span-3 lg:row-span-1',
+  'col-span-1 row-span-1 lg:col-span-3 lg:row-span-1',
+  'col-span-2 row-span-1 lg:col-span-2 lg:row-span-1',
+  'col-span-1 row-span-1 lg:col-span-2 lg:row-span-1',
+  'col-span-1 row-span-1 lg:col-span-2 lg:row-span-1',
 ];
 
-const IMAGE_POSITION: Record<string, string> = {
-  'consultorio-escritorio': 'object-[center_22%]',
-  lounge: 'object-[center_20%]',
-  atendimento: 'object-[center_20%]',
+const IMAGE_FRAMING: Record<string, string> = {
+  fachada: 'object-[32%_center] scale-[1.06] motion-safe:group-hover:scale-[1.11]',
+  'consultorio-escritorio':
+    'object-[center_24%] scale-[1.12] motion-safe:group-hover:scale-[1.17]',
+  lounge: 'object-[center_22%] scale-[1.12] motion-safe:group-hover:scale-[1.17]',
+  atendimento:
+    'object-[center_18%] scale-[1.10] motion-safe:group-hover:scale-[1.15]',
+  detalhes: 'object-center scale-[1.08] motion-safe:group-hover:scale-[1.13]',
+  'iluminacao-noturna':
+    'object-[35%_42%] scale-[1.08] motion-safe:group-hover:scale-[1.13]',
 };
 
 export function ClinicGallery() {
@@ -67,7 +73,7 @@ export function ClinicGallery() {
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-2 lg:grid-cols-12 auto-rows-[175px] sm:auto-rows-[210px] lg:auto-rows-[235px] gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-6 auto-rows-[190px] sm:auto-rows-[230px] lg:auto-rows-[255px] gap-3 sm:gap-4">
           {GALLERY_ITEMS.map((item, idx) => (
             <Reveal
               key={item.id}
@@ -87,8 +93,9 @@ export function ClinicGallery() {
                   src={item.image}
                   alt={item.title}
                   className={`w-full h-full object-cover ${
-                    IMAGE_POSITION[item.id] ?? 'object-center'
-                  } motion-safe:group-hover:scale-105 transition-transform duration-500 ease-out outline-1 -outline-offset-1 outline-black/10`}
+                    IMAGE_FRAMING[item.id] ??
+                    'object-center scale-[1.06] motion-safe:group-hover:scale-[1.11]'
+                  } transition-transform duration-500 ease-out outline-1 -outline-offset-1 outline-black/10`}
                   loading="lazy"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300" />
